@@ -31,11 +31,10 @@ for old in [*here.glob("light-*.png"), *here.glob("dark-*.png")]:
     old.unlink()
 
 
-PAGE = (13, 17, 23)  # GitHub's dark background, also --page in layout.html
+PAGE = (13, 17, 23)
 
 
 def see_through(color):
-    """The most transparent color that still looks like `color` on PAGE."""
     alpha = max((c - p) / (255 - p) if c > p else (p - c) / p for c, p in zip(color, PAGE))
     if alpha == 0:
         return (0, 0, 0, 0)
@@ -43,11 +42,9 @@ def see_through(color):
 
 
 def save(image, theme, name):
-    # GitHub caches images by URL, so a changed picture needs a new name
     digest = hashlib.sha1(repr(image.size).encode() + image.tobytes()).hexdigest()[:8]
     file = f"{theme}-{name}-{digest}.png"
     if theme == "dark":
-        # transparent, so it also fits GitHub's dimmed theme
         colors = {color: see_through(color) for _, color in image.getcolors(1 << 24)}
         clear = Image.new("RGBA", image.size)
         pixels = image.tobytes()

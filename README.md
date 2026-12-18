@@ -18,7 +18,7 @@ The big number is how many frames the game drew in the last second.
 
 <br clear="all">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="readme/dark-strip-abbad837.png"><img src="readme/light-strip-f2b8d847.png" width="100%" alt="FPS at each limit: 60 at 60, 120 at 120, 144 at 144, 165 at 165, 239 at 240, and without a limit it is up to your PC"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="readme/dark-strip-0792992d.png"><img src="readme/light-strip-24af17cf.png" width="100%" alt="FPS at each limit: 60 at 60, 120 at 120, 144 at 144, 165 at 165, 239 at 240, and without a limit it is up to your PC"></picture>
 
 Measured in an empty test place. Without a limit, your PC and the game decide how high it goes.
 

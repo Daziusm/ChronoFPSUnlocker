@@ -1,12 +1,12 @@
 [package]
-name = "nimbus-fps-unlocker"
-version = "1.0.0"
+name = "chrono-fps-unlocker"
+version = "1.1.0"
 edition = "2021"
 license = "MIT"
-description = "Lifts the 60 FPS limit of the Nimbus player"
+description = "Lifts the 60 FPS limit of the Chrono player"
 
 [[bin]]
-name = "NimbusFPSUnlocker"
+name = "ChronoFPSUnlocker"
 path = "src/main.rs"
 
 [dependencies.windows-sys]

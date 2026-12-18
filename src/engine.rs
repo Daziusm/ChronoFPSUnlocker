@@ -93,13 +93,13 @@ pub fn games() -> Vec<u32> {
         }
         let mut pid = 0;
         unsafe { GetWindowThreadProcessId(window, &mut pid) };
-        if !found.contains(&pid) && is_nimbus(pid) {
+        if !found.contains(&pid) && is_chrono(pid) {
             found.push(pid);
         }
     }
 }
 
-fn is_nimbus(pid: u32) -> bool {
+fn is_chrono(pid: u32) -> bool {
     let Ok(process) = Process::open(pid, PROCESS_QUERY_LIMITED_INFORMATION) else {
         return false;
     };
@@ -108,7 +108,7 @@ fn is_nimbus(pid: u32) -> bool {
     unsafe { QueryFullProcessImageNameW(process.0, 0, path.as_mut_ptr(), &mut len) };
     String::from_utf16_lossy(&path[..len as usize])
         .to_lowercase()
-        .ends_with("\\nimbusplayer.exe")
+        .ends_with("\\chronoplayer.exe")
 }
 
 fn scheduler(game: &Process, pid: u32) -> Option<u32> {

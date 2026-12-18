@@ -16,25 +16,17 @@ pub const AWAY: u32 = 30;
 const LEFT: f32 = 22.0;
 const TOP: f32 = 18.0;
 const WIDTH: f32 = 300.0;
-const HEIGHT: f32 = 232.0;
+const HEIGHT: f32 = 236.0;
 const SHADOW: f32 = 26.0;
-const CLOUDS: [(f32, f32, f32); 8] = [
-    (10.0, 46.0, 30.0),
-    (52.0, 34.0, 34.0),
-    (98.0, 44.0, 28.0),
-    (138.0, 30.0, 36.0),
-    (188.0, 40.0, 32.0),
-    (232.0, 28.0, 36.0),
-    (278.0, 42.0, 32.0),
-    (306.0, 50.0, 24.0),
-];
+const ROUND: f32 = 12.0;
 
 const PARGB: i32 = 0x000E_200B;
 const WHITE: u32 = 0xFFFF_FFFF;
-const BLUE: u32 = 0xFF1C_7DF0;
-const SKY: u32 = 0xFF8F_D3FF;
-const INK: u32 = 0xFF14_345F;
-const GRAY: u32 = 0xFF7C_8EA6;
+const BLACK: u32 = 0xFF0C_0D0E;
+const CARD: u32 = 0xFF23_2527;
+const TEXT: u32 = 0xFFD5_D7DA;
+const GRAY: u32 = 0xFF8D_9196;
+const EDGE: u32 = 0xFF3C_4044;
 
 const BLACK_FONT: *const u16 = w!("Segoe UI Black");
 const BOLD_FONT: *const u16 = w!("Segoe UI Semibold");
@@ -67,11 +59,11 @@ fn rect(x: f32, y: f32, width: f32, height: f32) -> RectF {
 }
 
 fn button(i: usize) -> RectF {
-    rect(16.0 + i as f32 * 45.5, 122.0, 40.5, 31.0)
+    rect(16.0 + i as f32 * 45.5, 128.0, 40.5, 31.0)
 }
 
 fn row(i: usize) -> RectF {
-    rect(16.0, 159.0 + i as f32 * 32.0, 268.0, 32.0)
+    rect(16.0, 163.0 + i as f32 * 33.0, 268.0, 33.0)
 }
 
 fn hit(x: f32, y: f32) -> Option<Hit> {
@@ -175,11 +167,11 @@ impl Panel {
         }
         self.shown = Some((view, hover));
 
-        self.sky();
+        self.card();
         match view.fps {
             Some(fps) => self.number(&fps.to_string()),
             None => {
-                let area = rect(108.0, 14.0, 178.0, 56.0);
+                let area = rect(96.0, 26.0, 190.0, 56.0);
                 self.text(
                     view.note,
                     area,
@@ -191,12 +183,12 @@ impl Panel {
             }
         }
         for (i, cap) in CAPS.into_iter().enumerate() {
-            let (ink, top, bottom) = match (cap == view.cap, hover == Some(Hit::Cap(cap))) {
-                (true, _) => (WHITE, 0xFF3D_9BFF, 0xFF0F_62D8),
-                (_, true) => (0xFF1B_5FB8, 0xFFCB_E5FF, 0xFFCB_E5FF),
-                _ => (0xFF1B_5FB8, 0xFFE6_F3FF, 0xFFE6_F3FF),
+            let (ink, color) = match (cap == view.cap, hover == Some(Hit::Cap(cap))) {
+                (true, _) => (BLACK, WHITE),
+                (_, true) => (WHITE, EDGE),
+                _ => (TEXT, BLACK),
             };
-            self.fill(button(i), 9.0, top, bottom);
+            self.round(button(i), 7.0, color, EDGE);
             let name = match cap {
                 UNLIMITED => "∞".into(),
                 _ => cap.to_string(),
@@ -210,7 +202,7 @@ impl Panel {
                 StringAlignmentCenter,
             );
         }
-        let ink = |hit| if hover == Some(hit) { BLUE } else { INK };
+        let ink = |hit| if hover == Some(hit) { WHITE } else { TEXT };
         let hertz = format!("{} Hz", view.hertz);
         let away = format!("{AWAY} FPS");
         self.switch(
@@ -254,62 +246,53 @@ impl Panel {
         };
     }
 
-    fn sky(&self) {
+    fn card(&self) {
         unsafe { GdipGraphicsClear(self.canvas, 0) };
         for step in 0..11 {
             let grow = 20.0 - step as f32 * 2.0;
             let (width, height) = (WIDTH + grow * 2.0, HEIGHT + grow * 2.0);
             let area = rect(-grow, 6.0 - grow, width, height);
-            self.fill(area, 14.0 + grow, 0x0500_0000, 0x0500_0000);
+            self.round(area, ROUND + grow, 0x0500_0000, 0);
         }
-        self.fill(rect(0.0, 0.0, WIDTH, HEIGHT), 14.0, BLUE, SKY);
-        unsafe { GdipSetClipRect(self.canvas, 0.0, 0.0, WIDTH, HEIGHT, CombineModeReplace) };
-        self.clouds(-16.0, 66.0, 0x59FF_FFFF);
-        self.clouds(0.0, 84.0, WHITE);
-        unsafe { GdipResetClip(self.canvas) };
-        self.fill(rect(0.0, 118.0, WIDTH, 40.0), 0.0, WHITE, WHITE);
-        self.fill(rect(0.0, 130.0, WIDTH, HEIGHT - 130.0), 14.0, WHITE, WHITE);
-        unsafe { GdipDrawImageRect(self.canvas, self.logo.cast(), 14.0, 13.0, 84.0, 70.0) };
-    }
-
-    fn clouds(&self, left: f32, top: f32, color: u32) {
+        let panel = rect(0.0, 0.0, WIDTH, HEIGHT);
         unsafe {
-            let mut path = null_mut();
-            GdipCreatePath(FillModeWinding, &mut path);
-            for (x, y, r) in CLOUDS {
-                GdipAddPathEllipse(path, left + x - r, top + y - r, r * 2.0, r * 2.0);
-            }
-            self.paint(path, color);
+            let path = outline(panel, ROUND);
+            let (from, to) = (PointF { X: 0.0, Y: 0.0 }, PointF { X: 200.0, Y: 157.0 });
+            let mut brush = null_mut();
+            GdipCreateLineBrush(&from, &to, EDGE, BLACK, WrapModeTileFlipXY, &mut brush);
+            GdipFillPath(self.canvas, brush.cast(), path);
+            GdipDeleteBrush(brush.cast());
             GdipDeletePath(path);
+
+            let (d, low) = (ROUND * 2.0, HEIGHT - ROUND * 2.0);
+            let mut path = null_mut();
+            GdipCreatePath(FillModeAlternate, &mut path);
+            GdipAddPathLine(path, 0.0, 124.0, WIDTH, 102.0);
+            GdipAddPathArc(path, WIDTH - d, low, d, d, 0.0, 90.0);
+            GdipAddPathArc(path, 0.0, low, d, d, 90.0, 90.0);
+            GdipClosePathFigure(path);
+            self.paint(path, CARD);
+            GdipDeletePath(path);
+            GdipDrawImageRect(self.canvas, self.logo.cast(), 24.0, 15.0, 57.0, 76.2);
         }
+        self.round(
+            rect(0.5, 0.5, WIDTH - 1.0, HEIGHT - 1.0),
+            ROUND,
+            0,
+            0x22FF_FFFF,
+        );
     }
 
     fn number(&self, number: &str) {
-        let text: Vec<u16> = number.encode_utf16().collect();
-        let (len, area) = (text.len() as i32, rect(90.0, 2.0, 204.0, 76.0));
+        let mut state = 0;
         unsafe {
-            let (family, format) = (family(BLACK_FONT), format(StringAlignmentFar));
-            let (mut path, mut pen) = (null_mut(), null_mut());
-            GdipCreatePath(FillModeWinding, &mut path);
-            GdipAddPathString(
-                path,
-                text.as_ptr(),
-                len,
-                family,
-                FontStyleBold,
-                54.0,
-                &area,
-                format,
-            );
-            GdipCreatePen1(0xFF0A_4FC4, 9.0, UnitWorld, &mut pen);
-            GdipSetPenLineJoin(pen, LineJoinRound);
-            GdipDrawPath(self.canvas, pen, path);
-            self.paint(path, WHITE);
-            GdipDeletePen(pen);
-            GdipDeletePath(path);
-            GdipDeleteStringFormat(format);
-            GdipDeleteFontFamily(family);
+            GdipSaveGraphics(self.canvas, &mut state);
+            GdipTranslateWorldTransform(self.canvas, 230.0, 60.0, MatrixOrderPrepend);
+            GdipRotateWorldTransform(self.canvas, -4.0, MatrixOrderPrepend);
         }
+        let area = rect(-140.0, -44.0, 204.0, 80.0);
+        self.text(number, area, BLACK_FONT, 58.0, WHITE, StringAlignmentFar);
+        unsafe { GdipRestoreGraphics(self.canvas, state) };
     }
 
     fn switch(&self, i: usize, name: &str, detail: &str, on: bool, ink: u32) {
@@ -321,43 +304,23 @@ impl Panel {
             ..area
         };
         self.text(detail, right, FONT, 12.0, GRAY, StringAlignmentFar);
-        let (x, color) = if on {
-            (268.0, BLUE)
+        let (x, track, knob) = if on {
+            (268.0, WHITE, CARD)
         } else {
-            (254.0, 0xFFBC_D3EA)
+            (254.0, 0xFF45_494D, 0xFFA9_ADB2)
         };
-        self.fill(rect(252.0, area.Y + 7.0, 32.0, 18.0), 9.0, color, color);
-        self.fill(rect(x, area.Y + 9.0, 14.0, 14.0), 7.0, WHITE, WHITE);
+        self.round(rect(252.0, area.Y + 7.0, 32.0, 18.0), 9.0, track, 0);
+        self.round(rect(x, area.Y + 9.0, 14.0, 14.0), 7.0, knob, 0);
     }
 
-    fn fill(&self, area: RectF, radius: f32, top: u32, bottom: u32) {
-        let (x, y, d) = (area.X, area.Y, radius * 2.0);
-        let (right, low) = (x + area.Width - d, y + area.Height - d);
+    fn round(&self, area: RectF, radius: f32, color: u32, edge: u32) {
         unsafe {
-            let mut path = null_mut();
-            GdipCreatePath(FillModeAlternate, &mut path);
-            if radius == 0.0 {
-                GdipAddPathRectangle(path, x, y, area.Width, area.Height);
-            } else {
-                GdipAddPathArc(path, x, y, d, d, 180.0, 90.0);
-                GdipAddPathArc(path, right, y, d, d, 270.0, 90.0);
-                GdipAddPathArc(path, right, low, d, d, 0.0, 90.0);
-                GdipAddPathArc(path, x, low, d, d, 90.0, 90.0);
-                GdipClosePathFigure(path);
-            }
-            if top == bottom {
-                self.paint(path, top);
-            } else {
-                let from = PointF { X: 0.0, Y: y - 1.0 };
-                let to = PointF {
-                    X: 0.0,
-                    Y: y + area.Height + 1.0,
-                };
-                let mut brush = null_mut();
-                GdipCreateLineBrush(&from, &to, top, bottom, WrapModeTileFlipXY, &mut brush);
-                GdipFillPath(self.canvas, brush.cast(), path);
-                GdipDeleteBrush(brush.cast());
-            }
+            let path = outline(area, radius);
+            self.paint(path, color);
+            let mut pen = null_mut();
+            GdipCreatePen1(edge, 1.0, UnitWorld, &mut pen);
+            GdipDrawPath(self.canvas, pen, path);
+            GdipDeletePen(pen);
             GdipDeletePath(path);
         }
     }
@@ -406,6 +369,19 @@ impl Drop for Panel {
             GdiplusShutdown(self.gdiplus);
         }
     }
+}
+
+unsafe fn outline(area: RectF, radius: f32) -> *mut GpPath {
+    let (x, y, d) = (area.X, area.Y, radius * 2.0);
+    let (right, low) = (x + area.Width - d, y + area.Height - d);
+    let mut path = null_mut();
+    GdipCreatePath(FillModeAlternate, &mut path);
+    GdipAddPathArc(path, x, y, d, d, 180.0, 90.0);
+    GdipAddPathArc(path, right, y, d, d, 270.0, 90.0);
+    GdipAddPathArc(path, right, low, d, d, 0.0, 90.0);
+    GdipAddPathArc(path, x, low, d, d, 90.0, 90.0);
+    GdipClosePathFigure(path);
+    path
 }
 
 unsafe fn logo() -> *mut GpBitmap {

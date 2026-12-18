@@ -1,8 +1,8 @@
 <!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Old+Standard+TT:ital@1&family=Pixelify+Sans:wght@500;600&family=Sacramento&family=Silkscreen&display=block">
 <style>
-:root{--text:#52709c;--page:#f8fbff;--line:#bcd6f5;--edge:#93bdee;--dots:#b3d0f2;--line2:#b7d3f4;--dash:#a9caf0;--title:#1553b0;--soft:#5f82b3;--dash2:#a5c7ef;--link:#2f62ab;--tint:#eff6ff;--star:#9cc1ec;--box:#c6dcf6;--boxdots:#bcd6f4;--head:#3f6fb3;--glow:#dcebfd;--bold:#235aa8;--plate:#fffffff2;--rim:#ffffffb0;--clear:#fff0;--win:#fff}
-:root.dark{--text:#9db8dc;--page:#0d1117;--line:#24406b;--edge:#2f5b9a;--dots:#223a5f;--line2:#24406b;--dash:#35609c;--title:#b9dcff;--soft:#8fb2e0;--dash2:#2f568d;--link:#a6cbf7;--tint:#131f35;--star:#4f83c6;--box:#213a61;--boxdots:#1e3455;--head:#8dbcf2;--glow:#1a2f52;--bold:#c5e0ff;--plate:#0d1117f0;--rim:#0d111790;--clear:#0d111700;--win:#0d1117}
+:root{--text:#66696e;--page:#fafafa;--line:#cfd1d4;--edge:#a9acb0;--dots:#c9cbce;--line2:#cfd1d4;--dash:#bdbfc3;--title:#1b1d1f;--soft:#74777c;--dash2:#b5b8bc;--link:#3b3e42;--tint:#f3f4f5;--star:#b0b3b7;--box:#d5d7da;--boxdots:#cdcfd2;--head:#54575c;--glow:#e6e7e9;--bold:#2b2e31;--plate:#fffffff2;--rim:#ffffffb0;--clear:#fff0;--win:#fff;--go:#17191b;--go2:#2e3135;--goink:#fff}
+:root.dark{--text:#a8adb4;--page:#0d1117;--line:#343a42;--edge:#4a515a;--dots:#2f353c;--line2:#343a42;--dash:#59616b;--title:#ffffff;--soft:#9aa0a8;--dash2:#464d56;--link:#d5d8dc;--tint:#161b22;--star:#6f7781;--box:#30363d;--boxdots:#2b3138;--head:#c3c8ce;--glow:#23292f;--bold:#eceef0;--plate:#0d1117f0;--rim:#0d111790;--clear:#0d111700;--win:#0d1117;--go:#d9dbde;--go2:#ffffff;--goink:#111}
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:846px;color:var(--text);font:13px/19px DotGothic16,monospace;background:var(--page)}
 .page{position:relative;width:846px;padding:14px 24px}
@@ -14,7 +14,7 @@ body{width:846px;color:var(--text);font:13px/19px DotGothic16,monospace;backgrou
 canvas{image-rendering:pixelated;display:block}
 a{color:inherit;text-decoration:none;display:block}
 #banner{height:184px;overflow:hidden;border:1px solid var(--line2)}
-#fly{position:absolute;left:84px;top:10px;width:132px;image-rendering:pixelated}
+#fly{position:absolute;left:96px;top:8px;width:98px;image-rendering:pixelated}
 #plate{position:absolute;left:50%;top:38px;width:310px;margin-left:-155px;height:106px;text-align:center;background:var(--plate);border:1px dashed var(--dash);outline:4px solid var(--rim)}
 #plate h1{font:400 50px/66px Sacramento;color:var(--title);letter-spacing:2px;white-space:nowrap}
 #plate p{margin-top:9px;font:italic 14px/16px 'Old Standard TT';letter-spacing:1.2px;color:var(--soft)}
@@ -22,9 +22,9 @@ a{color:inherit;text-decoration:none;display:block}
 nav{display:flex;height:54px;margin-bottom:-6px;align-items:stretch}
 nav a{flex:1 1 auto;padding:6px 5px;white-space:nowrap}
 nav span{display:block;height:42px;border:1px dashed var(--dash2);border-radius:7px;text-align:center;font:600 14px/39px 'Pixelify Sans';letter-spacing:1.5px;color:var(--link);background:linear-gradient(var(--win),var(--tint))}
-nav a:first-child span{background:linear-gradient(#4aa0ff,#1c70e0);border:1px solid #1560c8;color:#fff}
+nav a:first-child span{background:linear-gradient(var(--go2),var(--go));border:1px solid var(--go);color:var(--goink)}
 nav i{font-style:normal;color:var(--star);margin:0 7px;font-size:11px}
-nav a:first-child i{color:#cfe6ff}
+nav a:first-child i{color:#8d9299}
 #strip .win{display:grid;grid-template-columns:1fr 190px;gap:14px;padding:18px 14px 14px}
 .box{position:relative;border:1px solid var(--box);border-radius:8px;padding:10px 12px;outline:1px dotted var(--boxdots);outline-offset:-5px;background:var(--win)}
 .box>canvas.fl{position:absolute;top:-9px;left:50%;margin-left:-9px;background:var(--win)}
@@ -36,14 +36,14 @@ b{font:600 14px/19px 'Pixelify Sans';color:var(--bold);letter-spacing:.5px}
 #facts{display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
 #facts p{font:400 10px/14px Silkscreen;color:var(--soft)}
 </style></head><body><div class="page" id="head"><canvas class="bg"></canvas><div class="win">
-<div id="banner"><canvas id="scene"></canvas><img id="fly" src="logo.png"><div id="plate"><h1>fps unlocker</h1><p>nimbus without the 60 fps limit</p></div></div>
+<div id="banner"><canvas id="scene"></canvas><img id="fly" src="logo.png"><div id="plate"><h1>fps unlocker</h1><p>chrono without the 60 fps limit</p></div></div>
 <canvas id="lace"></canvas>
 <nav>
-<a data-href="https://github.com/Daziusm/NimbusFPSUnlocker/releases/latest" data-alt="download"><span><i>✦</i>download<i>✦</i></span></a>
+<a data-href="https://github.com/Daziusm/ChronoFPSUnlocker/releases/latest" data-alt="download"><span><i>✦</i>download<i>✦</i></span></a>
 <a data-href="#before-you-use-it" data-alt="read first"><span><i>✦</i>read first<i>✦</i></span></a>
 <a data-href="#how-it-works" data-alt="how it works"><span><i>✦</i>how it works<i>✦</i></span></a>
 <a data-href="#building" data-alt="build it"><span><i>✦</i>build it<i>✦</i></span></a>
-<a data-href="https://nimbusrev.xyz" data-alt="nimbus"><span><i>✦</i>nimbus<i>✦</i></span></a>
+<a data-href="https://www.chronorev.com" data-alt="chrono"><span><i>✦</i>chrono<i>✦</i></span></a>
 </nav>
 </div></div>
 <div class="page" id="strip"><canvas class="bg"></canvas><div class="win">
@@ -54,9 +54,9 @@ b{font:600 14px/19px 'Pixelify Sans';color:var(--bold);letter-spacing:.5px}
 const $=s=>document.querySelector(s);
 const dark=location.search=='?dark';if(dark)document.documentElement.className='dark';
 const mix=(a,b,t)=>'rgb('+a.map((c,i)=>Math.round(c+(b[i]-c)*t))+')',at=v=>Math.max(0,Math.min(1,(v-60)/195));
-const day=v=>mix([24,104,214],[255,255,255],at(v));
-const night=v=>{const t=at(v);return t<.55?mix([11,20,46],[38,84,164],t/.55):mix([38,84,164],[226,239,255],(t-.55)/.45)};
-const line=dark?v=>mix([122,184,255],[13,17,23],at(v)):day,art=dark?v=>v<100?'rgb(38,96,190)':night(v):day;
+const day=v=>mix([52,54,58],[255,255,255],at(v));
+const night=v=>{const t=at(v);return t<.55?mix([9,10,12],[84,88,94],t/.55):mix([84,88,94],[243,244,246],(t-.55)/.45)};
+const line=dark?v=>mix([196,200,206],[13,17,23],at(v)):day,art=dark?v=>v<100?'rgb(40,42,46)':night(v):day;
 function cv(c,w,h,s=2,g=line){c.width=w;c.height=h;c.style.width=w*s+'px';c.style.height=h*s+'px';const x=c.getContext('2d');return(a,b,v,W=1,H=1)=>{x.fillStyle=g(v);x.fillRect(a,b,W,H)}}
 function sprite(c,rows,s,pal){const p=cv(c,rows[0].length,rows.length,s);rows.forEach((r,y)=>[...r].forEach((k,x)=>k in pal&&p(x,y,pal[k])))}
 const E=(x,y,cx,cy,rx,ry,t=0)=>{const a=x-cx,b=y-cy,c=Math.cos(t),s=Math.sin(t);return((a*c+b*s)/rx)**2+((b*c-a*s)/ry)**2<=1};
@@ -64,14 +64,17 @@ let seed=11;const R=()=>(seed=seed*16807%2147483647)/2147483647;
 const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 const hillAt=x=>80-7*Math.sin((x+30)/58)-3*Math.sin(x/19);
 {const W=384,H=92,p=cv($('#scene'),W,H,2,dark?night:day),L=[96,128,158,188,214,238,255];
-const puffs=[];for(const[cx,cy,n,w]of[[30,84,14,56],[130,80,14,60],[255,82,14,60],[348,62,16,56],[200,14,7,40],[300,22,6,26]])for(let i=0;i<n;i++){const d=(R()-.5)*2;puffs.push([cx+d*w,cy+R()*8,(1-d*d*.7)*(w/5)+3])}
+const puffs=[];for(const[cx,cy,n,w]of[[30,84,14,56],[130,80,14,60],[255,82,14,60],[348,76,14,56],[200,14,7,40],[293,20,5,22]])for(let i=0;i<n;i++){const d=(R()-.5)*2;puffs.push([cx+d*w,cy+R()*8,(1-d*d*.7)*(w/5)+3])}
 for(let y=0;y<H;y++)for(let x=0;x<W;x++){
  let v=.06+y/H*(dark?.4:.55);
- if(dark&&E(x,y,352,21,20,20))v+=.14;if(dark&&E(x,y,352,21,13,13))v=E(x,y,348,17,3,2.5)||E(x,y,357,25,2.5,2)?.8:1;
+ if(E(x,y,342,27,29,29))v+=.12;
  for(const[a,b,r]of puffs)if(E(x,y,a,b,r,r*.8))v=Math.max(dark?.5:.6,Math.min(dark?.82:1,(dark?.86:1.04)-(y-b+r*.2)/(r*2.4)));
  const hill=hillAt(x);if(y>hill)v=y-hill<1.5?(dark?.5:.12):(dark?.3:.66)+(y-hill)/(dark?90:40);
  const q=v*6+(B[(y%4)*4+x%4]+.5)/16-.5;p(x,y,L[Math.max(0,Math.min(6,Math.round(q)))])}
 for(const[y,a,b]of[[17,12,40],[28,20,38],[39,8,40]]){p(a,y-1,90,b-a,5);p(a+1,y,250,b-a-2,3);p(a+1,y+2,205,b-a-2)}
+for(let y=4;y<51;y++)for(let x=318;x<366;x++)if(E(x,y,342,27,22,22))p(x,y,E(x,y,342,27,20,20)?255:dark?170:96);
+for(let i=0;i<12;i++){const a=i*Math.PI/6,q=i%3?16:15;p(Math.round(342+Math.cos(a)*q-.5),Math.round(27+Math.sin(a)*q-.5),i%3?150:64,i%3?1:2,i%3?1:2)}
+for(let i=0;i<12;i++)p(342,27-i,64,2);for(let i=0;i<9;i++)p(342+i,Math.round(27+i*.55),64,1,2);p(341,26,64,4,4);
 for(let i=0;i<34;i++){const x=R()*W|0,y=R()*40|0;p(x,y,255);if(i%5==0){p(x-1,y,255,3);p(x,y-1,255,1,3)}}
 for(let i=0;i<110;i++){const x=R()*W|0,y=Math.ceil(hillAt(x));p(x,y-2,dark?168:132,1,3)}
 const bun=(X,Y,f)=>{const ins=(x,y)=>E(x,y,10,16,8,6)||E(x,y,18,9,5,4.5)||E(x,y,15,1,1.6,6,-.25)||E(x,y,19,1,1.6,6,.1)||E(x,y,2,14,2.6,2.6)||E(x,y,17,20,4,2);
@@ -87,20 +90,20 @@ for(const[n,v]of[['60',60],['120',120],['144',144],['165',165],['240',239],['∞
 {const W=90,H=88,p=cv($('#pet'),W,H,1.5,art);
 const ear=(x,y)=>E(x,y,35,20,7,19,-.12)||E(x,y,57,20,7,19,.12),head=(x,y)=>E(x,y,46,47,23,18),
 inn=(x,y)=>E(x,y,35,21,3.2,13.5,-.12)||E(x,y,57,21,3.2,13.5,.12),
-cloud=(x,y)=>y<84&&(E(x,y,24,74,13,10)||E(x,y,42,68,15,13)||E(x,y,62,71,15,12)||E(x,y,75,77,10,8)||E(x,y,15,79,8,6)),
-paw=(x,y)=>E(x,y,34,64,5,4)||E(x,y,58,64,5,4);
+watch=(x,y)=>E(x,y,46,73,14,14)||Math.abs(x-46)<3&&y>55&&y<61,paw=(x,y)=>E(x,y,31,71,5,5)||E(x,y,61,71,5,5),body=(x,y)=>y<87&&E(x,y,46,78,22,18);
 const edge=(f,x,y)=>f(x,y)&&(!f(x-1,y)||!f(x+1,y)||!f(x,y-1)||!f(x,y+1));
 for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v=null;const d=(x+y)%2;
- for(const f of[ear,head])if(f(x,y))v=edge(f,x,y)?84:253;
+ for(const f of[ear,body,head])if(f(x,y))v=edge(f,x,y)?84:253;
  if(v==253&&!head(x,y)&&inn(x,y))v=d?196:218;
  if(v==253&&head(x,y)&&!E(x,y,44,44.5,22,17)&&d)v=216;
  if(v==253&&(E(x,y,30,52,4.2,2.4)||E(x,y,62,52,4.2,2.4))&&d)v=178;
- if(cloud(x,y))v=edge(cloud,x,y)?84:y>76?(d?196:222):y>70&&d?228:253;
+ if(watch(x,y))v=edge(watch,x,y)?60:E(x,y,46,73,12,12)?253:150;
  if(paw(x,y))v=edge(paw,x,y)?84:253;
  if(v!==null)p(x,y,v)}
 for(const e of[36,53]){for(let y=42;y<50;y++)for(let x=e;x<e+5;x++)if(E(x,y,e+2,45.5,2.4,3.8))p(x,y,60);p(e+1,43,255,1,2)}
 p(45,50,96,3,1);p(46,51,96);p(44,53,110,2,1);p(47,53,110,2,1);p(46,52,110);
-for(const[y,a,b]of[[68,0,7],[74,2,5],[80,0,5]])p(a,y,130,b,2);
+for(let i=0;i<12;i++){const a=i*Math.PI/6;p(Math.round(46+Math.cos(a)*10),Math.round(73+Math.sin(a)*10),i%3?170:60)}
+for(let i=0;i<8;i++)p(46,73-i,60);for(let i=0;i<6;i++)p(46+i,73+(i>>1),60);
 for(const[x,y]of[[10,14],[81,26],[12,44],[80,56]]){p(x-2,y,150,5);p(x,y-2,150,1,5);p(x,y,240)}}
 document.fonts.ready.then(()=>{document.querySelectorAll('.page').forEach(P=>{const h=Math.ceil(P.offsetHeight/2),p=cv(P.querySelector('.bg'),423,h);p(0,0,dark?255:250,423,h);
 for(let y=4,r=0;y<h;y+=9,r++)for(let x=4+(r%2)*9;x<423;x+=18){p(x-1,y,r%2?222:204,3);p(x,y-1,r%2?222:204,1,3)}});

@@ -15,7 +15,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 
 fn main() {
     unsafe {
-        CreateMutexW(null(), 0, w!("NimbusFPSUnlocker"));
+        CreateMutexW(null(), 0, w!("ChronoFPSUnlocker"));
         if GetLastError() == ERROR_ALREADY_EXISTS {
             let running = FindWindowW(app::CLASS, null_mut());
             if !running.is_null() {

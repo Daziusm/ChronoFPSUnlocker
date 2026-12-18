@@ -6,8 +6,8 @@ import pathlib
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
-REPO = "https://github.com/Daziusm/NimbusFPSUnlocker"
-INTRO = "fps unlocker: nimbus without the 60 fps limit"
+REPO = "https://github.com/Daziusm/ChronoFPSUnlocker"
+INTRO = "fps unlocker: chrono without the 60 fps limit"
 CHART = "FPS at each limit: 60 at 60, 120 at 120, 144 at 144, 165 at 165, 239 at 240, and without a limit it is up to your PC"
 
 here = pathlib.Path(__file__).parent

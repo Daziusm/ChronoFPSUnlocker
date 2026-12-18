@@ -15,8 +15,8 @@ use windows_sys::Win32::UI::HiDpi::*;
 use windows_sys::Win32::UI::Shell::*;
 use windows_sys::Win32::UI::WindowsAndMessaging::*;
 
-pub const CLASS: *const u16 = w!("NimbusFPSUnlocker");
-const KEY: *const u16 = w!("Software\\NimbusFPSUnlocker");
+pub const CLASS: *const u16 = w!("ChronoFPSUnlocker");
+const KEY: *const u16 = w!("Software\\ChronoFPSUnlocker");
 pub const TRAY: u32 = WM_APP;
 const CLOSE: u32 = WM_APP + 1;
 
@@ -135,7 +135,7 @@ pub fn run() {
         let window = CreateWindowExW(
             WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_TOPMOST,
             CLASS,
-            w!("Nimbus FPS Unlocker"),
+            w!("Chrono FPS Unlocker"),
             WS_POPUP,
             0,
             0,
@@ -387,7 +387,7 @@ impl App {
         panel.draw(View {
             fps: rate(&self.counts),
             note: match self.games.first().map(|game| &game.state) {
-                None => "Waiting for Nimbus",
+                None => "Waiting for Chrono",
                 Some(State::Loading(_)) => "The game is loading",
                 Some(State::Ready(..)) => "Counting frames",
                 Some(State::Failed) => "Could not change this game",
@@ -410,14 +410,14 @@ impl App {
             let id = without_provenance(1);
             icon.hIcon = LoadImageW(exe, id, IMAGE_ICON, size, size, LR_SHARED);
             let fps = label(self.settings.fps(self.hertz, false));
-            copy(&mut icon.szTip, &format!("Nimbus FPS Unlocker: {fps}"));
+            copy(&mut icon.szTip, &format!("Chrono FPS Unlocker: {fps}"));
             if let Some(error) = error {
                 icon.uFlags |= NIF_INFO;
                 icon.dwInfoFlags = NIIF_WARNING;
                 copy(&mut icon.szInfoTitle, "The FPS cap was not changed");
                 let text = match error {
                     Error::Refused => "Access to the game was refused.",
-                    Error::NotFound => "Could not find it. Nimbus may have updated.",
+                    Error::NotFound => "Could not find it. Chrono may have updated.",
                 };
                 copy(&mut icon.szInfo, text);
             }
